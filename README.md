@@ -65,7 +65,7 @@ pytest -q
 
 ## Design choices
 
-**Confidence tags** are set in code from the number of postings behind each insight.
+**Confidence tags** are set in code from the number of postings that carry each insight's evidence. Code computes that count (demand = postings analysed, salary = postings with disclosed pay, skills = postings naming the skill), so the LLM cannot inflate it.
 
 | Tag | Postings |
 |---|---|
