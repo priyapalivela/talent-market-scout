@@ -1,0 +1,46 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "summary": "The talent market for Data Analyst roles in Bangalore currently shows strong demand with 78 total postings and 65 distinct employers. Salary disclosures are limited, covering only 6 of the total postings with a median salary of 1525000 INR per year.",
+  "insights": [
+    {
+      "finding": "SQL is the most sought-after technical skill for this role, appearing across multiple job requirements.",
+      "postings_behind": 6,
+      "confidence": "Low"
+    },
+    {
+      "finding": "Both Python and PySpark are critical programming skills requested by employers in the region.",
+      "postings_behind": 4,
+      "confidence": "Low"
+    },
+    {
+      "finding": "Databricks and ETL expertise are key technical requirements for data processing workflows.",
+      "postings_behind": 3,
+      "confidence": "Low"
+    }
+  ],
+  "recommendations": {
+    "job_title": "Data Analyst",
+    "salary_band": "INR 675,000-1,762,500 per year (middle 50%, median 1,525,000; 6 postings disclose pay)",
+    "top_skills": [
+      "sql",
+      "python",
+      "pyspark",
+      "databricks",
+      "etl",
+      "power bi"
+    ]
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "High employer demand across 65 distinct companies chasing a limited pool of disclosed roles creates a competitive hiring environment."
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "answers_given": [],
+    "postings_fetched": 78,
+    "postings_analysed": 78,
+    "search_retries": 0,
+    "assumptions": []
+  }
+}
