@@ -4,7 +4,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.types import interrupt
 
 from . import llm as L
-from .analysis import confidence, count_skills, demand_stats, norm_skill, salary_stats
+from .analysis import confidence, count_skills, demand_stats, evidence_count, norm_skill, salary_stats
 from .schemas import (Brief, BriefDraft, HiringRequest, Insight, InsightDraft, Outlook,
                       Recommendation, RunNotes, SearchPlan, SkillBatch)
 from .state import ScoutState
@@ -173,8 +173,11 @@ def write_brief(state: ScoutState) -> dict:
             BriefDraft,
             "You write a talent market brief for a recruitment marketing CSM. Use ONLY the numbers in "
             "the stats JSON; never invent figures. Produce: a 2-3 sentence summary; 3-5 insights "
-            "(demand, compensation, skills; set postings_behind to the count of postings that "
-            "support each); a suggested job title; and a hiring outlook (Favourable = plenty of talent "
+            "(demand, compensation, skills). For each insight set topic to demand, salary, skills or "
+            "other, and for skills insights list the skill names in skills. Code attaches the real "
+            "evidence count, so do not claim a posting count that the stats do not support: salary "
+            "figures rest on salary.n_disclosed postings, not on all postings, and skill counts rest "
+            "on the postings naming that skill. Also give a suggested job title; and a hiring outlook (Favourable = plenty of talent "
             "vs demand; Competitive = many employers chasing the same profile; Hard to fill = scarce "
             "talent or high demand) with a one-line reason. State salary periods and currency.",
             json.dumps({"request": h, "stats": a, "extra_notes": state.get("notes", [])}))
@@ -185,8 +188,10 @@ def write_brief(state: ScoutState) -> dict:
     band = (f"{cur} {sal['p25']:,}-{sal['p75']:,} per year (middle 50%, median {sal['median']:,}; "
             f"{sal['n_disclosed']} postings disclose pay)" if sal["p25"] else
             "Not enough disclosed salaries to recommend a band")
-    insights = [Insight(finding=i.finding, postings_behind=max(0, min(i.postings_behind, a["n_analysed"])),
-                        confidence=confidence(i.postings_behind)) for i in draft.insights]
+    insights = []
+    for i in draft.insights:  # evidence count comes from code, not from the LLM's claim
+        n = evidence_count(i.topic, i.skills, i.postings_behind, a)
+        insights.append(Insight(finding=i.finding, postings_behind=n, confidence=confidence(n)))
     all_notes = state.get("notes", []) + notes
     if h.get("currency") and h["currency"].upper() != cur:
         all_notes.append(f"User asked for {h['currency']}; figures are in {cur or 'local currency'} (no FX conversion).")
@@ -206,6 +211,6 @@ def _fallback_draft(h, a) -> BriefDraft:
     n = a["n_analysed"]
     return BriefDraft(
         summary=f"{n} postings analysed for {h['role']} in {h['location']}.",
-        insights=[InsightDraft(finding=f"{n} relevant postings found.", postings_behind=n)],
+        insights=[InsightDraft(finding=f"{n} relevant postings found.", topic="demand", postings_behind=n)],
         job_title=h["role"],
         outlook=Outlook(rating="Competitive", reason="Default rating: the model could not produce one."))

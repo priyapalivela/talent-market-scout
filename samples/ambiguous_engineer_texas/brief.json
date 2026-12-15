@@ -1,51 +1,56 @@
 {
   "role": "Software Engineer",
   "location": "Austin, TX",
-  "summary": "The talent market for Software Engineer in Austin, TX features 96 total postings across 63 distinct employers, with a median salary of 167500 USD per year. Hiring demand is active, as 79 percent of postings were published in the last 14 days and the median age is 8.0 days.",
+  "summary": "The talent market for Software Engineer in Austin, TX features 188 total postings across 107 distinct employers with a high influx of fresh openings. A total of 41 postings disclosed salary information, showing a median compensation of 169050 USD. The most frequently required technical skills in this market include java and c++.",
   "insights": [
     {
-      "finding": "Employer demand is led by Elastic with 11 postings, followed by Oracle Corporation with 4 postings.",
-      "postings_behind": 96,
+      "finding": "There are 188 total postings from 107 distinct employers, with top hiring companies including Elastic and Amazon.",
+      "postings_behind": 188,
       "confidence": "High"
     },
     {
-      "finding": "Salary disclosures are available for 19 out of 96 total postings, showing a range between a minimum of 109000 USD and a maximum of 230000 USD per year.",
-      "postings_behind": 96,
+      "finding": "Across 41 disclosed postings, the median salary is 169050 USD with a range between 109000 USD and 275000 USD.",
+      "postings_behind": 41,
       "confidence": "High"
     },
     {
-      "finding": "Top requested technical and domain skills include ai in 7 postings, c++ in 6 postings, and saas in 6 postings.",
-      "postings_behind": 96,
-      "confidence": "High"
+      "finding": "The top in-demand technical skills are java appearing in 14 postings and c++ in 11 postings.",
+      "postings_behind": 11,
+      "confidence": "Medium"
+    },
+    {
+      "finding": "Additional key skills requested by employers include python appearing in 9 postings and ai in 8 postings.",
+      "postings_behind": 8,
+      "confidence": "Low"
     }
   ],
   "recommendations": {
     "job_title": "Software Engineer",
-    "salary_band": "USD 135,000-188,000 per year (middle 50%, median 167,500; 19 postings disclose pay)",
+    "salary_band": "USD 133,150-192,875 per year (middle 50%, median 169,050; 41 postings disclose pay)",
     "top_skills": [
-      "ai",
+      "java",
       "c++",
-      "saas",
-      "linux",
       "python",
-      "java"
+      "ai",
+      ".net",
+      "linux"
     ]
   },
   "hiring_outlook": {
     "rating": "Competitive",
-    "reason": "High recent posting activity across 63 distinct employers indicates many organizations are actively chasing the same talent profile."
+    "reason": "Many employers are actively chasing the same technical profile with a high share of recent postings."
   },
   "run_notes": {
     "questions_asked": [
-      "What specific type of engineer are you looking to hire?",
-      "Does the role need to be in a specific city in Texas, or is anywhere in the state acceptable?"
+      "What specific type of engineer are you looking for?",
+      "Which city in Texas would you like to target?"
     ],
     "answers_given": [
       "software",
       "Austin"
     ],
-    "postings_fetched": 96,
-    "postings_analysed": 96,
+    "postings_fetched": 188,
+    "postings_analysed": 188,
     "search_retries": 0,
     "assumptions": []
   }

@@ -1,45 +1,55 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore",
-  "summary": "The talent market for Data Analyst roles in Bangalore currently shows strong demand with 78 total postings and 65 distinct employers. Salary disclosures are limited, covering only 6 of the total postings with a median salary of 1525000 INR per year.",
+  "summary": "The Data Analyst market in Bangalore features 104 total postings driven by 79 distinct employers, with top hiring seen from companies like Amazon and Target. Salary figures are based on 7 disclosed postings, showing a median salary of 1,450,000 INR. Key technical requirements span foundational tools like SQL and Python as well as modern data engineering capabilities.",
   "insights": [
     {
-      "finding": "SQL is the most sought-after technical skill for this role, appearing across multiple job requirements.",
+      "finding": "There are 104 total job postings from 79 distinct employers in Bangalore.",
+      "postings_behind": 104,
+      "confidence": "High"
+    },
+    {
+      "finding": "Salary disclosures are available for 7 postings, showing a median of 1,450,000 INR, a 25th percentile of 700,000 INR, and a 75th percentile of 1,700,000 INR in INR currency per year.",
+      "postings_behind": 7,
+      "confidence": "Low"
+    },
+    {
+      "finding": "SQL is the most requested skill, appearing in 8 postings.",
+      "postings_behind": 8,
+      "confidence": "Low"
+    },
+    {
+      "finding": "ETL and AI are prominent technical skills, appearing in 7 and 6 postings respectively.",
       "postings_behind": 6,
       "confidence": "Low"
     },
     {
-      "finding": "Both Python and PySpark are critical programming skills requested by employers in the region.",
-      "postings_behind": 4,
-      "confidence": "Low"
-    },
-    {
-      "finding": "Databricks and ETL expertise are key technical requirements for data processing workflows.",
-      "postings_behind": 3,
+      "finding": "Python and PySpark are also key technical competencies, each appearing in 5 postings.",
+      "postings_behind": 5,
       "confidence": "Low"
     }
   ],
   "recommendations": {
     "job_title": "Data Analyst",
-    "salary_band": "INR 675,000-1,762,500 per year (middle 50%, median 1,525,000; 6 postings disclose pay)",
+    "salary_band": "INR 700,000-1,700,000 per year (middle 50%, median 1,450,000; 7 postings disclose pay)",
     "top_skills": [
       "sql",
+      "etl",
+      "ai",
       "python",
       "pyspark",
-      "databricks",
-      "etl",
-      "power bi"
+      "elt"
     ]
   },
   "hiring_outlook": {
     "rating": "Competitive",
-    "reason": "High employer demand across 65 distinct companies chasing a limited pool of disclosed roles creates a competitive hiring environment."
+    "reason": "Many distinct employers are chasing a concentrated pool of active postings with high recent hiring velocity."
   },
   "run_notes": {
     "questions_asked": [],
     "answers_given": [],
-    "postings_fetched": 78,
-    "postings_analysed": 78,
+    "postings_fetched": 104,
+    "postings_analysed": 104,
     "search_retries": 0,
     "assumptions": []
   }

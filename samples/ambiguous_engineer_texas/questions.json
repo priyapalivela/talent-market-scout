@@ -1,10 +1,10 @@
 [
   {
-    "question": "What specific type of engineer are you looking to hire?",
+    "question": "What specific type of engineer are you looking for?",
     "answer": "software"
   },
   {
-    "question": "Does the role need to be in a specific city in Texas, or is anywhere in the state acceptable?",
+    "question": "Which city in Texas would you like to target?",
     "answer": "Austin"
   }
 ]

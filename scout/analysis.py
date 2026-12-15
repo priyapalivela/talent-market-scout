@@ -78,3 +78,25 @@ def demand_stats(postings: list[dict]) -> dict:
 def confidence(n: int) -> str:
     """High: >=30 postings (stable median/shares). Medium: 10-29. Low: <10 (directional only)."""
     return "High" if n >= 30 else "Medium" if n >= 10 else "Low"
+
+
+def evidence_count(topic: str, skills: list[str], claimed: int, a: dict) -> int:
+    """Postings that actually carry the evidence for an insight, computed from the stats.
+
+    The LLM's own count is only trusted for topic='other', and is capped at the postings analysed.
+    demand -> postings analysed; salary -> postings with disclosed pay;
+    skills -> postings naming the (weakest) skill the finding is about.
+    """
+    n = a["n_analysed"]
+    if topic == "demand":
+        return n
+    if topic == "salary":
+        return a["salary"]["n_disclosed"]
+    if topic == "skills":
+        counts = {s["skill"]: s["postings"] for s in a["skills"]}
+        named = [counts[norm_skill(k)] for k in skills if norm_skill(k) in counts]
+        if named:
+            return min(named)
+        # skill not in the top list: it has at most as many postings as the smallest top skill
+        return min(claimed, min(counts.values())) if counts else 0
+    return max(0, min(claimed, n))

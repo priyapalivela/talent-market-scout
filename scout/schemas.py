@@ -32,7 +32,13 @@ class SkillBatch(BaseModel):
 
 class InsightDraft(BaseModel):
     finding: str
-    postings_behind: int = Field(..., description="Number of postings this finding is based on")
+    topic: Literal["demand", "salary", "skills", "other"] = Field(
+        "other", description="What the finding is about. Code uses it to set the evidence count.")
+    skills: list[str] = Field(
+        default_factory=list, description="For topic=skills: the skill names the finding is about.")
+    postings_behind: int = Field(
+        0, description="Your estimate of the postings behind the finding. Code overrides it for "
+                       "demand, salary and skills findings.")
 
 
 class Recommendation(BaseModel):
